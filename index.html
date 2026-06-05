@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Leaky Integrate-and-Fire Neuron</title>
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <div class="app">
+      <header>
+        <h1>Leaky Integrate-and-Fire Neuron</h1>
+        <p class="subtitle">A single neuron accumulates charge, leaks, and fires when it crosses threshold.</p>
+      </header>
+
+      <canvas id="canvas"></canvas>
+
+      <div class="stats">
+        <div class="stat"><span id="s-voltage">0.00</span><label>Voltage (mV)</label></div>
+        <div class="stat"><span id="s-spikes">0</span><label>Spike count</label></div>
+        <div class="stat"><span id="s-rate">0.00</span><label>Firing rate (Hz)</label></div>
+      </div>
+
+      <div class="controls">
+        <div class="control">
+          <label>Input current I</label>
+          <input type="range" id="r-current" min="0" max="100" value="40" step="1" />
+          <span id="o-current">40</span>
+        </div>
+        <div class="control">
+          <label>Leak rate τ</label>
+          <input type="range" id="r-leak" min="1" max="20" value="10" step="1" />
+          <span id="o-leak">10</span>
+        </div>
+        <div class="control">
+          <label>Threshold θ</label>
+          <input type="range" id="r-threshold" min="20" max="90" value="50" step="1" />
+          <span id="o-threshold">50</span>
+        </div>
+      </div>
+
+      <div class="buttons">
+        <button id="btn-reset">Reset</button>
+        <button id="btn-pause">Pause</button>
+      </div>
+    </div>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
