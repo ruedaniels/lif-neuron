@@ -69,7 +69,7 @@ function step() {
 function updateStats() {
   document.getElementById('s-voltage').textContent = voltage.toFixed(2);
   document.getElementById('s-spikes').textContent = spikes;
-  const rate = spikes / (time * DT / 1000 + 0.001);
+  const rate = spikes / (time / 1000 + 0.001);
   document.getElementById('s-rate').textContent = Math.min(rate, 999).toFixed(2);
 }
 
